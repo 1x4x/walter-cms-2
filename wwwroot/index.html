@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walter Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script defer src="/studio.js"></script>
+</head>
+<body>
+  <section class="auth" id="auth" hidden>
+    <div class="brand"><span class="mark">W</span><strong>Walter Studio</strong></div>
+    <h1 id="auth-title">Sign in</h1>
+    <form id="auth-form">
+      <label id="key-field" hidden>Setup key<input name="key" autocomplete="off"></label>
+      <label>Username<input name="name" autocomplete="username" required maxlength="100"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <button class="primary" id="auth-submit">Sign in</button>
+    </form>
+  </section>
+  <div class="shell" id="studio" hidden>
+    <aside class="rail">
+      <div class="brand"><span class="mark">W</span><strong>Walter Studio</strong></div>
+      <nav aria-label="Manage content">
+        <button data-section="pages"><span aria-hidden="true">▤</span>Pages</button>
+        <button data-section="templates"><span aria-hidden="true">▥</span>Templates</button>
+        <button data-section="colors"><span aria-hidden="true">◈</span>Colors</button>
+        <button data-section="users"><span aria-hidden="true">◎</span>Users</button>
+      </nav>
+      <div class="profile"><span class="avatar" id="avatar"></span><div><strong id="account"></strong><small id="role"></small></div>
+        <button id="logout" title="Sign out" aria-label="Sign out">↪</button>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar"><span id="breadcrumb"></span></header>
+      <div class="workspace">
+        <div class="heading"><div><h1 id="section-title"></h1><p id="section-description"></p></div><button id="new" class="primary"></button></div>
+        <div class="workgrid">
+          <section class="panel library"><h2 id="list-title"></h2><div id="list"></div></section>
+          <section class="panel detail" id="detail"></section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="notice" role="status" id="notice" hidden></div>
+  <dialog id="link-dialog">
+    <form id="link-form">
+      <h2>Add link</h2>
+      <label>Link address<input name="href" required placeholder="https://example.com"></label>
+      <div class="actions"><button type="button" id="cancel-link">Cancel</button><button class="primary">Add link</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
